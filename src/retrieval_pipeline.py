@@ -9,12 +9,13 @@ from typing import Iterable
 try:
     from dotenv import load_dotenv
 except ImportError:  # pragma: no cover - optional in tests
+
     def load_dotenv(*args, **kwargs):  # type: ignore[no-redef]
         return False
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DOCS_DIR = ROOT / "data" / "sample_docs"
+DOCS_DIR = ROOT / "data" / "laser_tracker_docs"
 MODEL_DIR = ROOT / "models" / "m3e-base"
 
 
@@ -29,7 +30,7 @@ def _require_langchain_runtime():
         from langchain_text_splitters import RecursiveCharacterTextSplitter
     except ImportError as exc:  # pragma: no cover - depends on local env
         raise RuntimeError(
-            "请先安装 requirements.txt 中的 LangChain 依赖，再运行 RAG/Agent 入口。"
+            "请先安装 requirements.txt 中的 LangChain 依赖，再运行检索/问答入口。"
         ) from exc
 
     return {
@@ -73,7 +74,7 @@ def build_vectorstore():
     deps = _require_langchain_runtime()
     documents = load_source_documents()
     if not documents:
-        raise RuntimeError(f"没有找到示例文档，请先确认 {DOCS_DIR} 下存在 .md 文件。")
+        raise RuntimeError(f"没有找到可用文档，请先确认 {DOCS_DIR} 下存在 .md 文件。")
 
     from langchain_core.documents import Document
 
@@ -114,7 +115,7 @@ def format_context(items: Iterable[tuple[object, float]]) -> str:
     for index, (doc, score) in enumerate(items, start=1):
         source = getattr(doc, "metadata", {}).get("source", "unknown")
         page_content = getattr(doc, "page_content", "")
-        blocks.append(f"【{index}】source: {source} | score: {score:.3f}\n{page_content}")
+        blocks.append(f"[{index}] source: {source} | score: {score:.3f}\n{page_content}")
     return "\n\n".join(blocks)
 
 
@@ -132,7 +133,8 @@ def build_answer_chain():
     llm = build_chat_model()
 
     prompt = deps["ChatPromptTemplate"].from_template(
-        """你是一个中文知识库助手。只允许根据资料回答。
+        """你是一个中文知识库助手，只能依据资料回答。
+
 资料:
 {context}
 
@@ -141,9 +143,9 @@ def build_answer_chain():
 
 要求:
 1. 优先使用资料中的信息，不要编造。
-2. 如果资料不足，明确说“根据当前资料无法确定”。
-3. 回答后追加“引用：”并列出用到的 source 名称。
-4. 简洁回答。"""
+2. 如果资料不足，明确说明“根据当前资料无法确定”。
+3. 回答后补充“引用：”并列出用到的 source 名称。
+4. 尽量简洁。"""
     )
 
     def retrieval_step(question: str) -> dict[str, str]:
@@ -156,7 +158,7 @@ def build_answer_chain():
 def main() -> None:
     load_dotenv()
 
-    parser = argparse.ArgumentParser(description="第二阶段 RAG 示例")
+    parser = argparse.ArgumentParser(description="RAG 检索问答入口")
     parser.add_argument("--question", required=True, help="要提问的问题")
     args = parser.parse_args()
 

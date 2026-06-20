@@ -1,4 +1,4 @@
-from src.rag_stage2 import main
+from src.retrieval_pipeline import main
 
 
 if __name__ == "__main__":
