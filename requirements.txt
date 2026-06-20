@@ -5,3 +5,7 @@ langchain-openai>=0.1.22
 langchain-text-splitters>=0.2.2
 faiss-cpu>=1.8.0
 python-dotenv>=1.0.1
+<<<<<<< HEAD
+=======
+mcp>=1.28.0
+>>>>>>> 9c9be64 (已完成第三步的工具接入)

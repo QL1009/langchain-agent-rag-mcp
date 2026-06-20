@@ -14,7 +14,11 @@ except ImportError:  # pragma: no cover - optional in tests
 
 
 ROOT = Path(__file__).resolve().parents[1]
+<<<<<<< HEAD
 DOCS_DIR = ROOT / "data" / "sample_docs"
+=======
+DOCS_DIR = ROOT / "data" / "laser_tracker_docs"
+>>>>>>> 9c9be64 (已完成第三步的工具接入)
 MODEL_DIR = ROOT / "models" / "m3e-base"
 
 
@@ -73,7 +77,11 @@ def build_vectorstore():
     deps = _require_langchain_runtime()
     documents = load_source_documents()
     if not documents:
+<<<<<<< HEAD
         raise RuntimeError(f"没有找到示例文档，请先确认 {DOCS_DIR} 下存在 .md 文件。")
+=======
+        raise RuntimeError(f"没有找到测试文档，请先确认 {DOCS_DIR} 下存在 .md 文件。")
+>>>>>>> 9c9be64 (已完成第三步的工具接入)
 
     from langchain_core.documents import Document
 

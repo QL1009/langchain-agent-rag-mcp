@@ -2,22 +2,32 @@
 
 ## 环境说明
 
+<<<<<<< HEAD
 当前项目统一使用 conda 创建的 `agents` 环境，实际位置为 `D:\Pyenvs\py310\agents`。
 后续运行前请先执行：
+=======
+统一使用 conda 创建的 `agents` 环境，路径为 `D:\Pyenvs\py310\agents`。
+>>>>>>> 9c9be64 (已完成第三步的工具接入)
 
 ```powershell
 conda activate agents
 ```
 
 ## 项目目标
+<<<<<<< HEAD
 构建一个适合个人简历展示的 LangChain 项目，按阶段完成以下能力：
 
+=======
+
+构建一个适合个人简历展示的 LangChain 项目，按阶段完成以下能力：
+>>>>>>> 9c9be64 (已完成第三步的工具接入)
 1. 基础文档问答
 2. RAG 检索增强问答
 3. Agent 工具调用
 4. MCP 工具接入
 5. 简单前端与可部署版本
 
+<<<<<<< HEAD
 ## 项目定位
 这是一个面向个人知识管理与任务辅助的 AI Agent 项目。核心场景包括：
 
@@ -119,3 +129,29 @@ Phase 2 已完成，下一步优先推进：
 
 - 第一批工具已补充输入输出约束和异常兜底
 - 已增加真实 agent 路由测试，可验证模型按问题自动选不同工具
+=======
+## 当前阶段
+
+- Phase 4 已完成最小 MCP 服务壳子
+- 已有工具：`knowledge_base_search`、`project_summary`、`project_notes_index`
+- 知识源已收口到 `README.md` 和 `agent.md`
+
+## 测试方法
+
+1. `python -m src.test_stage2`
+2. `python -m src.test_agent_stage3`
+3. `python -m src.test_mcp_stage4`
+
+## 使用注意事项
+
+- `stdio` 模式是给 MCP 客户端连接的，不要把它当普通交互式命令行。
+- `http://127.0.0.1:8000/` 返回 404 正常，真正入口是 `/mcp`。
+- 新对话里如果无法调用工具，先确认 Codex 的 MCP 配置指向 `src.mcp_stage4`。
+
+## 最新进展
+
+- Phase 3 的工具调用与真实路由测试已完成
+- Phase 4 的 MCP 服务和 smoke test 已完成
+- 第一批工具已支持输入约束、异常兜底和跨入口复用
+- RAG 测试文档已切换到 `data/laser_tracker_docs/`，内容为激光跟踪仪前沿研究示例
+>>>>>>> 9c9be64 (已完成第三步的工具接入)
